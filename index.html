@@ -41,22 +41,58 @@
             z-index: 50;
         }
 
-        /* Standard A4 Cetakan PDF KPM */
+        /* Standard A4 Cetakan PDF KPM (Diselaraskan dengan Templat Rasmi KPM) */
         @media print {
             @page {
                 size: A4 portrait;
                 margin: 12mm;
             }
-            body {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                box-sizing: border-box;
+            }
+            html, body {
                 background: white !important;
                 color: black !important;
                 font-size: 10pt;
+                margin: 0 !important;
+                padding: 0 !important;
             }
             .no-print {
                 display: none !important;
             }
+            #appContainer {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .tab-content {
+                display: none !important;
+            }
+            #sec-cetak {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .print-scroll-wrapper {
+                display: block !important;
+                overflow: visible !important;
+                width: 100% !important;
+            }
             .print-page-break {
-                page-break-before: always;
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+            .cover-page-sheet {
+                height: 263mm !important;
+                max-height: 263mm !important;
+                min-height: 263mm !important;
+                overflow: hidden !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
             .mobile-viewport {
                 max-width: 100% !important;
@@ -72,6 +108,9 @@
                 padding: 0 !important;
                 border: none !important;
                 width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+                display: block !important;
             }
         }
     </style>
@@ -79,7 +118,7 @@
 <body class="bg-slate-100 min-h-screen text-slate-800 transition-all duration-300">
 
     <!-- ==================== LOGIN SCREEN (SUPABASE AUTH) ==================== -->
-    <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 flex items-center justify-center p-4">
+    <div id="loginScreen" class="no-print min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 flex items-center justify-center p-4">
         <div class="bg-white/95 backdrop-blur-xl w-full max-w-md rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
             <div class="bg-gradient-to-r from-blue-900 to-indigo-900 p-6 text-center text-white relative">
                 <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-md mx-auto mb-3 p-2 flex items-center justify-center border border-white/25 shadow-lg overflow-hidden">
@@ -573,7 +612,7 @@
                         <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-amber-400 text-lg"><i class="fa-solid fa-print"></i></span>
                         <div>
                             <p class="font-bold">Pratinjau Dokumen Rasmi A4 KPM Standard</p>
-                            <p class="text-[11px] text-slate-300">Dokumen di bawah akan dicetak mengikut format rasmi KPM.</p>
+                            <p class="text-[11px] text-slate-300">Dokumen di bawah akan dicetak mengikut susun atur format KPM.</p>
                         </div>
                     </div>
                     <button onclick="window.print()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold rounded-xl transition shadow-lg flex items-center gap-1.5">
@@ -581,7 +620,7 @@
                     </button>
                 </div>
 
-                <div class="overflow-x-auto w-full max-w-full flex justify-center">
+                <div class="print-scroll-wrapper overflow-x-auto w-full max-w-full flex justify-center">
                     <div id="a4-print-area" class="a4-container bg-white p-8 md:p-12 shadow-2xl rounded-2xl border border-slate-300 min-w-[210mm] max-w-[210mm] text-black"></div>
                 </div>
             </section>
@@ -716,6 +755,16 @@
             oppm: {},
             operasi: {}
         };
+
+        function escapeAttr(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
 
         // Helper untuk memaparkan logo di semua tempat (Login, Header, Profil)
         function applyLogoToAllElements(logoSrc) {
@@ -1456,12 +1505,12 @@
                 tr.className = "border-b border-slate-100 hover:bg-slate-50/80 transition";
                 tr.innerHTML = `
                     <td class="p-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                    <td class="p-2"><textarea oninput="updateStrategikRow(${row.id}, 'isu', this.value)" rows="2" class="w-full p-2 border rounded-lg bg-slate-50 focus:bg-white">${row.isu}</textarea></td>
-                    <td class="p-2"><textarea oninput="updateStrategikRow(${row.id}, 'KPI', this.value)" rows="2" class="w-full p-2 border rounded-lg bg-slate-50 focus:bg-white">${row.KPI}</textarea></td>
-                    <td class="p-2"><input type="text" value="${row.tov}" oninput="updateStrategikRow(${row.id}, 'tov', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
-                    <td class="p-2"><input type="text" value="${row.oti1}" oninput="updateStrategikRow(${row.id}, 'oti1', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
-                    <td class="p-2"><input type="text" value="${row.oti2}" oninput="updateStrategikRow(${row.id}, 'oti2', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
-                    <td class="p-2"><input type="text" value="${row.etr}" oninput="updateStrategikRow(${row.id}, 'etr', this.value)" class="w-full p-2 border rounded-lg text-center font-bold text-emerald-600"></td>
+                    <td class="p-2"><textarea oninput="updateStrategikRow(${row.id}, 'isu', this.value)" rows="2" class="w-full p-2 border rounded-lg bg-slate-50 focus:bg-white">${escapeAttr(row.isu)}</textarea></td>
+                    <td class="p-2"><textarea oninput="updateStrategikRow(${row.id}, 'KPI', this.value)" rows="2" class="w-full p-2 border rounded-lg bg-slate-50 focus:bg-white">${escapeAttr(row.KPI)}</textarea></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.tov)}" oninput="updateStrategikRow(${row.id}, 'tov', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.oti1)}" oninput="updateStrategikRow(${row.id}, 'oti1', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.oti2)}" oninput="updateStrategikRow(${row.id}, 'oti2', this.value)" class="w-full p-2 border rounded-lg text-center font-semibold"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.etr)}" oninput="updateStrategikRow(${row.id}, 'etr', this.value)" class="w-full p-2 border rounded-lg text-center font-bold text-emerald-600"></td>
                     <td class="p-2 text-center">
                         <button onclick="deleteStrategikRow(${row.id})" class="text-rose-500 hover:text-rose-700 p-1.5"><i class="fa-solid fa-trash-can"></i></button>
                     </td>
@@ -1501,11 +1550,11 @@
                 tr.className = "border-b border-slate-100 hover:bg-slate-50/80 transition";
                 tr.innerHTML = `
                     <td class="p-2.5 text-center font-bold text-slate-500">${idx + 1}</td>
-                    <td class="p-2"><input type="text" value="${row.nama}" oninput="updateTaktikalRow(${row.id}, 'nama', this.value)" class="w-full p-2 border rounded-lg font-medium"></td>
-                    <td class="p-2"><input type="text" value="${row.resp}" oninput="updateTaktikalRow(${row.id}, 'resp', this.value)" class="w-full p-2 border rounded-lg"></td>
-                    <td class="p-2"><input type="text" value="${row.tempoh}" oninput="updateTaktikalRow(${row.id}, 'tempoh', this.value)" class="w-full p-2 border rounded-lg"></td>
-                    <td class="p-2"><input type="number" value="${row.kos}" oninput="updateTaktikalRow(${row.id}, 'kos', this.value)" class="w-full p-2 border rounded-lg text-right font-semibold"></td>
-                    <td class="p-2"><input type="text" value="${row.kpi}" oninput="updateTaktikalRow(${row.id}, 'kpi', this.value)" class="w-full p-2 border rounded-lg"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.nama)}" oninput="updateTaktikalRow(${row.id}, 'nama', this.value)" class="w-full p-2 border rounded-lg font-medium"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.resp)}" oninput="updateTaktikalRow(${row.id}, 'resp', this.value)" class="w-full p-2 border rounded-lg"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.tempoh)}" oninput="updateTaktikalRow(${row.id}, 'tempoh', this.value)" class="w-full p-2 border rounded-lg"></td>
+                    <td class="p-2"><input type="number" value="${escapeAttr(row.kos)}" oninput="updateTaktikalRow(${row.id}, 'kos', this.value)" class="w-full p-2 border rounded-lg text-right font-semibold"></td>
+                    <td class="p-2"><input type="text" value="${escapeAttr(row.kpi)}" oninput="updateTaktikalRow(${row.id}, 'kpi', this.value)" class="w-full p-2 border rounded-lg"></td>
                     <td class="p-2 text-center">
                         <button onclick="deleteTaktikalRow(${row.id})" class="text-rose-500 hover:text-rose-700 p-1.5"><i class="fa-solid fa-trash-can"></i></button>
                     </td>
@@ -1588,7 +1637,7 @@
 
                 tr.innerHTML = `
                     <td class="p-2 text-center font-bold text-slate-500">${idx + 1}</td>
-                    <td class="p-2 font-semibold text-slate-800">${prog.nama}</td>
+                    <td class="p-2 font-semibold text-slate-800">${escapeAttr(prog.nama)}</td>
                     ${ganttHtml}
                     <td class="p-1 text-center border cursor-pointer ${oppmData.objA ? 'bg-indigo-600 text-white font-bold' : ''}" onclick="toggleOPPMField(${prog.id}, 'objA')">${oppmData.objA ? '✓' : ''}</td>
                     <td class="p-1 text-center border cursor-pointer ${oppmData.objB ? 'bg-indigo-600 text-white font-bold' : ''}" onclick="toggleOPPMField(${prog.id}, 'objB')">${oppmData.objB ? '✓' : ''}</td>
@@ -1644,12 +1693,12 @@
                 <div class="bg-cyan-50/40 p-4 rounded-xl border border-cyan-200 grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Objektif & Tujuan Program</label>
-                        <textarea oninput="updateOperasiData(${activeId}, 'tujuan', this.value)" rows="3" class="w-full p-2 border rounded-lg bg-white">${opData.tujuan}</textarea>
+                        <textarea oninput="updateOperasiData(${activeId}, 'tujuan', this.value)" rows="3" class="w-full p-2 border rounded-lg bg-white">${escapeAttr(opData.tujuan)}</textarea>
                     </div>
                     <div>
                         <label class="block font-bold text-slate-700 mb-1">Kumpulan Sasaran & Tempat</label>
-                        <input type="text" value="${opData.kumpulan}" oninput="updateOperasiData(${activeId}, 'kumpulan', this.value)" class="w-full p-2 border rounded-lg bg-white mb-2" placeholder="Kumpulan Sasaran">
-                        <input type="text" value="${opData.tempat}" oninput="updateOperasiData(${activeId}, 'tempat', this.value)" class="w-full p-2 border rounded-lg bg-white" placeholder="Tempat Pelaksanaan">
+                        <input type="text" value="${escapeAttr(opData.kumpulan)}" oninput="updateOperasiData(${activeId}, 'kumpulan', this.value)" class="w-full p-2 border rounded-lg bg-white mb-2" placeholder="Kumpulan Sasaran">
+                        <input type="text" value="${escapeAttr(opData.tempat)}" oninput="updateOperasiData(${activeId}, 'tempat', this.value)" class="w-full p-2 border rounded-lg bg-white" placeholder="Tempat Pelaksanaan">
                     </div>
                 </div>
 
@@ -1660,8 +1709,8 @@
                     <div class="space-y-2.5">
                         ${opData.langkah.map((l, lIdx) => `
                             <div class="flex flex-col sm:flex-row gap-2 items-start sm:items-center bg-slate-50 p-2.5 rounded-lg border">
-                                <span class="font-bold text-cyan-700 min-w-[150px] text-xs">${l.fasa}</span>
-                                <input type="text" value="${l.butiran}" oninput="updateOperasiLangkah(${activeId}, ${lIdx}, this.value)" class="w-full p-2 border rounded-lg text-xs bg-white">
+                                <span class="font-bold text-cyan-700 min-w-[150px] text-xs">${escapeAttr(l.fasa)}</span>
+                                <input type="text" value="${escapeAttr(l.butiran)}" oninput="updateOperasiLangkah(${activeId}, ${lIdx}, this.value)" class="w-full p-2 border rounded-lg text-xs bg-white">
                             </div>
                         `).join('')}
                     </div>
@@ -1693,19 +1742,24 @@
             if (state.activePortfolioKey === "gpk_hem") activeLeaderName = state.profil.gpkHem;
             if (state.activePortfolioKey === "gpk_koku") activeLeaderName = state.profil.gpkKoku;
 
+            const schoolName = state.profil.namaSekolah || "SMK SERI BINTANG UTAMA";
+            const portfolioTitle = (state.profil.portfolio || "").toUpperCase();
+            const schoolFontSize = schoolName.length > 28 ? "23pt" : "27pt";
+            const portfolioFontSize = portfolioTitle.length > 32 ? "16.5pt" : "21pt";
+
             const signatureHtml = isPengetua
                 ? `
                     <div class="grid grid-cols-2 gap-8 text-xs text-center max-w-xl mx-auto">
                         <div class="flex flex-col justify-between h-28 border-t border-slate-400 pt-2">
                             <div>
-                                <p class="font-bold">${state.profil.setiausaha}</p>
+                                <p class="font-bold">${escapeAttr(state.profil.setiausaha)}</p>
                                 <p class="text-[10px] text-slate-500">Disediakan oleh (Setiausaha Perancangan Strategik)</p>
                             </div>
                             <p class="text-[10px]">Tarikh: ____________</p>
                         </div>
                         <div class="flex flex-col justify-between h-28 border-t border-slate-400 pt-2">
                             <div>
-                                <p class="font-bold">${state.profil.pengetua}</p>
+                                <p class="font-bold">${escapeAttr(state.profil.pengetua)}</p>
                                 <p class="text-[10px] text-slate-500">Disahkan oleh (Pengetua / Guru Besar)</p>
                             </div>
                             <p class="text-[10px]">Tarikh: ____________</p>
@@ -1716,21 +1770,21 @@
                     <div class="grid grid-cols-3 gap-4 text-xs text-center">
                         <div class="flex flex-col justify-between h-28 border-t border-slate-400 pt-2">
                             <div>
-                                <p class="font-bold">${state.profil.setiausaha}</p>
+                                <p class="font-bold">${escapeAttr(state.profil.setiausaha)}</p>
                                 <p class="text-[10px] text-slate-500">Disediakan oleh (Setiausaha Unit)</p>
                             </div>
                             <p class="text-[10px]">Tarikh: ____________</p>
                         </div>
                         <div class="flex flex-col justify-between h-28 border-t border-slate-400 pt-2">
                             <div>
-                                <p class="font-bold">${activeLeaderName}</p>
-                                <p class="text-[10px] text-slate-500">Disemak oleh (${state.profil.portfolio})</p>
+                                <p class="font-bold">${escapeAttr(activeLeaderName)}</p>
+                                <p class="text-[10px] text-slate-500">Disemak oleh (${escapeAttr(state.profil.portfolio)})</p>
                             </div>
                             <p class="text-[10px]">Tarikh: ____________</p>
                         </div>
                         <div class="flex flex-col justify-between h-28 border-t border-slate-400 pt-2">
                             <div>
-                                <p class="font-bold">${state.profil.pengetua}</p>
+                                <p class="font-bold">${escapeAttr(state.profil.pengetua)}</p>
                                 <p class="text-[10px] text-slate-500">Disahkan oleh (Pengetua / Guru Besar)</p>
                             </div>
                             <p class="text-[10px]">Tarikh: ____________</p>
@@ -1739,23 +1793,79 @@
                 `;
 
             area.innerHTML = `
-                <!-- MUKA DEPAN -->
-                <div class="flex flex-col justify-between items-center text-center min-h-[250mm] py-12 border-b-2 border-slate-900">
-                    <div class="w-full flex justify-center mt-6">
-                        <img src="${logo}" class="h-28 w-auto object-contain">
+                <!-- MUKA DEPAN (REKA BENTUK RASMI KPM - SELARAS DENGAN PANITIA V4) -->
+                <div class="cover-page-sheet relative flex flex-col justify-between items-center text-center h-[263mm] px-10 py-10 border-[4px] border-double border-slate-900 bg-white">
+                    
+                    <!-- Hiasan Bucu Rasmi (Corner Accents) -->
+                    <div class="absolute top-2.5 left-2.5 w-9 h-9 border-t-[3px] border-l-[3px] border-indigo-900"></div>
+                    <div class="absolute top-2.5 right-2.5 w-9 h-9 border-t-[3px] border-r-[3px] border-indigo-900"></div>
+                    <div class="absolute bottom-2.5 left-2.5 w-9 h-9 border-b-[3px] border-l-[3px] border-indigo-900"></div>
+                    <div class="absolute bottom-2.5 right-2.5 w-9 h-9 border-b-[3px] border-r-[3px] border-indigo-900"></div>
+
+                    <!-- BAHAGIAN ATAS: KEMENTERIAN, LOGO & IDENTITI SEKOLAH -->
+                    <div class="w-full flex flex-col items-center pt-4">
+                        <p style="font-size: 11.5pt; letter-spacing: 0.22em;" class="font-extrabold uppercase text-slate-700 mb-6">
+                            KEMENTERIAN PENDIDIKAN MALAYSIA
+                        </p>
+
+                        <!-- Logo Sekolah Besar & Jelas -->
+                        <div class="p-2 mb-6 flex justify-center items-center">
+                            <img src="${logo}" alt="Logo Sekolah" style="height: 165px; width: auto;" class="object-contain">
+                        </div>
+
+                        <!-- Nama Sekolah -->
+                        <h1 style="font-size: ${schoolFontSize}; line-height: 1.22;" class="font-black uppercase tracking-wide text-slate-950 px-2">
+                            ${escapeAttr(schoolName)}
+                        </h1>
+
+                        <!-- Kod Sekolah Badge -->
+                        <div class="mt-4 inline-block px-7 py-1.5 rounded-full border-2 border-slate-900 bg-slate-100">
+                            <p style="font-size: 12pt; letter-spacing: 0.14em;" class="font-extrabold text-slate-900">
+                                KOD SEKOLAH: ${escapeAttr(state.profil.kodSekolah)}
+                            </p>
+                        </div>
                     </div>
 
-                    <div class="space-y-4 my-auto">
-                        <h1 class="text-2xl md:text-3xl font-extrabold uppercase tracking-wide text-slate-900">${state.profil.namaSekolah}</h1>
-                        <p class="text-sm font-semibold text-slate-600">KOD SEKOLAH: ${state.profil.kodSekolah}</p>
-                        <div class="w-24 h-1 bg-blue-700 mx-auto rounded-full my-4"></div>
-                        <h2 class="text-xl md:text-2xl font-bold text-blue-950 uppercase">PERANCANGAN STRATEGIK, OPPM & PELAN OPERASI</h2>
-                        <h3 class="text-lg font-bold text-slate-800 uppercase">${state.profil.portfolio}</h3>
-                        <p class="text-base font-semibold text-slate-700">SESI AKADEMIK / TAHUN: ${state.profil.tahunStrategik}</p>
+                    <!-- BAHAGIAN TENGAH: TAJUK UTAMA DOKUMEN & PORTFOLIO -->
+                    <div class="w-full my-auto px-2">
+                        <div class="flex items-center justify-center gap-4 mb-6">
+                            <div class="h-[2px] flex-1 bg-slate-800"></div>
+                            <span class="text-indigo-900 text-base">❖</span>
+                            <div class="h-[2px] flex-1 bg-slate-800"></div>
+                        </div>
+
+                        <div class="border-y-[3px] border-slate-900 bg-slate-50 py-7 px-5">
+                            <p style="font-size: 11pt; letter-spacing: 0.22em;" class="font-bold uppercase text-indigo-900 mb-2.5">
+                                DOKUMEN PENGURUSAN STRATEGIK
+                            </p>
+                            <h2 style="font-size: 24pt; line-height: 1.3;" class="font-black text-slate-950 uppercase tracking-tight">
+                                PERANCANGAN STRATEGIK,<br>PELAN OPERASI &amp; PELAN TAKTIKAL
+                            </h2>
+                        </div>
+
+                        <!-- Kotak Nama Portfolio Pengurusan Kanan -->
+                        <div class="mt-7 bg-indigo-950 text-white border-2 border-slate-900 rounded-xl py-4 px-6">
+                            <h3 style="font-size: ${portfolioFontSize}; line-height: 1.25;" class="font-extrabold uppercase tracking-wide">
+                                ${escapeAttr(portfolioTitle)}
+                            </h3>
+                        </div>
+
+                        <!-- Sesi Akademik / Tahun -->
+                        <div class="mt-6">
+                            <span style="font-size: 15pt; letter-spacing: 0.1em;" class="inline-block font-extrabold text-slate-900 border-b-[3px] border-indigo-800 pb-1 uppercase">
+                                TAHUN: ${escapeAttr(state.profil.tahunStrategik)}
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="w-full text-xs text-slate-500 pt-8 border-t border-slate-200">
-                        <p>Dokumen Pengurusan Rasmi Pengurusan Kanan KPM Standard</p>
+                    <!-- BAHAGIAN BAWAH: FOOTER RASMI KULIT DOKUMEN -->
+                    <div class="w-full pt-4 border-t-2 border-slate-800 text-slate-700">
+                        <p style="font-size: 10.5pt; letter-spacing: 0.08em;" class="font-extrabold uppercase text-slate-900">
+                            Dokumen Pengurusan Rasmi Pengurusan Kanan KPM Standard
+                        </p>
+                        <p style="font-size: 9.5pt;" class="text-slate-600 mt-1 font-medium">
+                            Jawatankuasa Pengurusan Sekolah &bull; ${escapeAttr(schoolName)}
+                        </p>
                     </div>
                 </div>
 
@@ -1764,53 +1874,53 @@
                     <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">1. CARTA ORGANISASI BARISAN PENTADBIR & UNIT</h2>
                     <div class="border rounded-xl p-6 bg-slate-50 text-center space-y-4 text-xs">
                         <div class="bg-slate-900 text-white p-2.5 rounded-lg max-w-xs mx-auto font-bold shadow ${isPengetua ? 'ring-2 ring-amber-400' : ''}">
-                            PENGETUA / GURU BESAR<br><span class="font-normal text-slate-200">${state.profil.pengetua}</span>
+                            PENGETUA / GURU BESAR<br><span class="font-normal text-slate-200">${escapeAttr(state.profil.pengetua)}</span>
                         </div>
                         <div class="w-0.5 h-4 bg-slate-400 mx-auto"></div>
                         <div class="grid grid-cols-3 gap-2 max-w-lg mx-auto">
                             <div class="bg-blue-900 text-white p-2 rounded-lg font-bold">
-                                GPK 1 KURIKULUM<br><span class="text-[10px] font-normal">${state.profil.gpk1}</span>
+                                GPK 1 KURIKULUM<br><span class="text-[10px] font-normal">${escapeAttr(state.profil.gpk1)}</span>
                             </div>
                             <div class="bg-emerald-900 text-white p-2 rounded-lg font-bold">
-                                GPK HEM<br><span class="text-[10px] font-normal">${state.profil.gpkHem}</span>
+                                GPK HEM<br><span class="text-[10px] font-normal">${escapeAttr(state.profil.gpkHem)}</span>
                             </div>
                             <div class="bg-amber-900 text-white p-2 rounded-lg font-bold">
-                                GPK KOKURIKULUM<br><span class="text-[10px] font-normal">${state.profil.gpkKoku}</span>
+                                GPK KOKURIKULUM<br><span class="text-[10px] font-normal">${escapeAttr(state.profil.gpkKoku)}</span>
                             </div>
                         </div>
                         <div class="w-0.5 h-4 bg-slate-400 mx-auto"></div>
                         <div class="bg-indigo-950 text-white p-2.5 rounded-lg max-w-xs mx-auto font-bold shadow">
-                            SETIAUSAHA UNIT / PERANCANGAN STRATEGIK<br><span class="font-normal text-indigo-100">${state.profil.setiausaha}</span>
+                            SETIAUSAHA UNIT / PERANCANGAN STRATEGIK<br><span class="font-normal text-indigo-100">${escapeAttr(state.profil.setiausaha)}</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- ANALISIS SWOT -->
                 <div class="pt-8">
-                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">2. ANALISIS SWOT / SWOC (${state.profil.portfolio.toUpperCase()})</h2>
+                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">2. ANALISIS SWOT / SWOC (${escapeAttr(portfolioTitle)})</h2>
                     <div class="grid grid-cols-2 gap-4 text-xs">
                         <div class="border p-3 rounded-lg bg-slate-50">
                             <h3 class="font-bold text-emerald-800 mb-1">KEKUATAN (STRENGTHS)</h3>
-                            <p class="whitespace-pre-line text-slate-700">${state.swot.s}</p>
+                            <p class="whitespace-pre-line text-slate-700">${escapeAttr(state.swot.s)}</p>
                         </div>
                         <div class="border p-3 rounded-lg bg-slate-50">
                             <h3 class="font-bold text-amber-800 mb-1">KELEMAHAN (WEAKNESSES)</h3>
-                            <p class="whitespace-pre-line text-slate-700">${state.swot.w}</p>
+                            <p class="whitespace-pre-line text-slate-700">${escapeAttr(state.swot.w)}</p>
                         </div>
                         <div class="border p-3 rounded-lg bg-slate-50">
                             <h3 class="font-bold text-blue-800 mb-1">PELUANG (OPPORTUNITIES)</h3>
-                            <p class="whitespace-pre-line text-slate-700">${state.swot.o}</p>
+                            <p class="whitespace-pre-line text-slate-700">${escapeAttr(state.swot.o)}</p>
                         </div>
                         <div class="border p-3 rounded-lg bg-slate-50">
                             <h3 class="font-bold text-rose-800 mb-1">CABARAN (THREATS)</h3>
-                            <p class="whitespace-pre-line text-slate-700">${state.swot.c}</p>
+                            <p class="whitespace-pre-line text-slate-700">${escapeAttr(state.swot.c)}</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- PELAN STRATEGIK -->
                 <div class="print-page-break pt-8">
-                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">3. PELAN STRATEGIK (${state.profil.tahunStrategik})</h2>
+                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">3. PELAN STRATEGIK (${escapeAttr(state.profil.tahunStrategik)})</h2>
                     <table class="w-full text-left text-xs border-collapse border border-slate-300">
                         <thead>
                             <tr class="bg-slate-100 font-bold border-b border-slate-300 text-slate-800">
@@ -1827,12 +1937,12 @@
                             ${state.strategik.map((s, idx) => `
                                 <tr>
                                     <td class="p-2 border border-slate-300 text-center font-bold">${idx + 1}</td>
-                                    <td class="p-2 border border-slate-300">${s.isu}</td>
-                                    <td class="p-2 border border-slate-300">${s.KPI}</td>
-                                    <td class="p-2 border border-slate-300 text-center">${s.tov}%</td>
-                                    <td class="p-2 border border-slate-300 text-center">${s.oti1}%</td>
-                                    <td class="p-2 border border-slate-300 text-center">${s.oti2}%</td>
-                                    <td class="p-2 border border-slate-300 text-center font-bold text-blue-900">${s.etr}%</td>
+                                    <td class="p-2 border border-slate-300">${escapeAttr(s.isu)}</td>
+                                    <td class="p-2 border border-slate-300">${escapeAttr(s.KPI)}</td>
+                                    <td class="p-2 border border-slate-300 text-center">${escapeAttr(s.tov)}%</td>
+                                    <td class="p-2 border border-slate-300 text-center">${escapeAttr(s.oti1)}%</td>
+                                    <td class="p-2 border border-slate-300 text-center">${escapeAttr(s.oti2)}%</td>
+                                    <td class="p-2 border border-slate-300 text-center font-bold text-blue-900">${escapeAttr(s.etr)}%</td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -1861,7 +1971,7 @@
                                 return `
                                     <tr>
                                         <td class="p-1.5 border border-slate-300 text-center font-bold">${idx + 1}</td>
-                                        <td class="p-1.5 border border-slate-300 font-semibold">${t.nama}</td>
+                                        <td class="p-1.5 border border-slate-300 font-semibold">${escapeAttr(t.nama)}</td>
                                         ${oppm.gantt.map(g => `<td class="p-1 border border-slate-300 text-center font-bold ${g ? 'bg-slate-800 text-white' : ''}">${g ? '●' : ''}</td>`).join('')}
                                         <td class="p-1.5 border border-slate-300 text-right font-semibold">${parseFloat(t.kos || 0).toFixed(2)}</td>
                                     </tr>
@@ -1879,18 +1989,18 @@
                         return `
                             <div class="mb-8 border border-slate-300 rounded-lg p-4 bg-white shadow-sm break-inside-avoid">
                                 <div class="bg-blue-950 text-white p-2 rounded font-bold text-xs mb-3 uppercase">
-                                    PELAN OPERASI NO. ${idx + 1}: ${prog.nama}
+                                    PELAN OPERASI NO. ${idx + 1}: ${escapeAttr(prog.nama)}
                                 </div>
                                 <div class="grid grid-cols-2 gap-2 text-xs mb-3 border-b pb-3">
-                                    <div><b>Tanggungjawab:</b> ${prog.resp}</div>
-                                    <div><b>Tempoh / Masa:</b> ${prog.tempoh}</div>
-                                    <div><b>Kumpulan Sasaran:</b> ${op.kumpulan}</div>
-                                    <div><b>Tempat Pelaksanaan:</b> ${op.tempat}</div>
-                                    <div class="col-span-2"><b>Tujuan / Objektif:</b> ${op.tujuan}</div>
+                                    <div><b>Tanggungjawab:</b> ${escapeAttr(prog.resp)}</div>
+                                    <div><b>Tempoh / Masa:</b> ${escapeAttr(prog.tempoh)}</div>
+                                    <div><b>Kumpulan Sasaran:</b> ${escapeAttr(op.kumpulan)}</div>
+                                    <div><b>Tempat Pelaksanaan:</b> ${escapeAttr(op.tempat)}</div>
+                                    <div class="col-span-2"><b>Tujuan / Objektif:</b> ${escapeAttr(op.tujuan)}</div>
                                 </div>
                                 <h4 class="font-bold text-xs text-slate-800 mb-2">Alur Kerja Pelaksanaan KPM:</h4>
                                 <ol class="list-decimal pl-4 text-xs space-y-1 text-slate-700">
-                                    ${op.langkah ? op.langkah.map(l => `<li><b>${l.fasa}:</b> ${l.butiran}</li>`).join('') : ''}
+                                    ${op.langkah ? op.langkah.map(l => `<li><b>${escapeAttr(l.fasa)}:</b> ${escapeAttr(l.butiran)}</li>`).join('') : ''}
                                 </ol>
                             </div>
                         `;
