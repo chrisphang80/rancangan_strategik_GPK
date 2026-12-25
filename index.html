@@ -933,11 +933,284 @@
             { unit: "gpk_hem", kod: "TS2.E1.KPI1", ts: "TS2 : Mengoptimumkan Potensi Murid Melalui Pengalaman Pembelajaran yang Bermakna untuk Menjadi Warganegara Global", s: "S4 : Membentuk Karakter", p: "P1 : Memperkasakan kesejahteraan murid", e: "E1 : Akses terangkum: Program bersasar golongan khusus", kpi: "Peratus transisi murid Orang Asli dari peringkat rendah ke menengah", level: "SR" },
             { unit: "gpk_hem", kod: "TS2.E1.KPI10", ts: "TS2 : Mengoptimumkan Potensi Murid Melalui Pengalaman Pembelajaran yang Bermakna untuk Menjadi Warganegara Global", s: "S4 : Membentuk Karakter", p: "P1 : Memperkasakan kesejahteraan murid", e: "E1 : Akses terangkum: Program bersasar golongan khusus", kpi: "Peratus transisi murid miskin tegar dari peringkat rendah ke menengah", level: "SR" },
             { unit: "gpk_hem", kod: "TS2.E1.KPI7", ts: "TS2 : Mengoptimumkan Potensi Murid Melalui Pengalaman Pembelajaran yang Bermakna untuk Menjadi Warganegara Global", s: "S4 : Membentuk Karakter", p: "P1 : Memperkasakan kesejahteraan murid", e: "E1 : Akses terangkum: Program bersasar golongan khusus", kpi: "Peratus peningkatan MBPK berdaftar dalam sistem KPM", level: "SR" },
+            { unit: "gpk_hem", kod: "KPI SEKOLAH (HEM)", ts: "TS2 : Mengoptimumkan Potensi Murid Melalui Pengalaman Pembelajaran yang Bermakna untuk Menjadi Warganegara Global", s: "S4 : Membentuk Karakter", p: "P1 : Memperkasakan kesejahteraan murid merangkumi kesihatan fizikal, mental dan sosial", e: "E1 : Akses terangkum: Program bersasar golongan khusus", kpi: "Peratus kehadiran murid mencapai 95%", level: "SEKOLAH" },
 
             // GPK KOKURIKULUM (GPK KK)
             { unit: "gpk_koku", kod: "RPM.SR.SEGAK", ts: "TS2 : Mengoptimumkan Potensi Murid Melalui Pengalaman Pembelajaran yang Bermakna untuk Menjadi Warganegara Global", s: "S3 : Membangunkan Bakat", p: "P1 : Membangunkan bakat secara holistik dalam bidang sukan dan seni", e: "-", kpi: "90% murid Tahap 2 mencapai tahap kesihatan fizikal cergas dalam ujian SEGAK & PAJSK", level: "SR" },
             { unit: "gpk_koku", kod: "RPM.SR.LESTARI", ts: "TS6 : Membudayakan Kemampanan dalam Ekosistem Pendidikan", s: "S1 : Memperkasakan Pendidikan untuk Pembangunan Mampan (PPM)", p: "P1 : Mengintegrasikan PPM dalam kurikulum dan kokurikulum", e: "-", kpi: "Semua institusi pendidikan KPM mempunyai Ikon Lestari & amalan PPM", level: "SR" }
         ];
+
+        const RPM_PDCA_PRESETS = {
+            // GB (Pengetua / Guru Besar)
+            "TS1.E1.KPI4": {
+                header: "PROGRAM PEMERKASAAN & PENJENAMAAN SEKOLAH INSPIRASI",
+                p: "Mesyuarat JK Induk Pengurusan, analisis data SKPM Kualiti@Sekolah & penetapan sasaran Sekolah Inspirasi.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan program kebitaraan, penjenamaan sekolah & bimbingan instruksional bersama SIPartners+.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan kendiri instrumen indeks dalaman prestasi institusi & Dialog Prestasi bersama pentadbir.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,false,false],
+                a: "Sesi post-mortem, dokumentasi amalan terbaik (showcase) & penambahbaikan pelan tahun hadapan.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,true],
+                a5: "Sesi libat urus bersama PIBG, KSIB & komuniti bagi sokongan Sekolah Inspirasi.",
+                a5_b: [false,true,false,false,false,false,true,false,false,false,false,false]
+            },
+            "TS3.S2.P1.KPI4": {
+                header: "LATIHAN PENGUASAAN BAHASA INGGERIS GURU PRASEKOLAH (DALAM TALIAN)",
+                p: "Kenal pasti guru prasekolah sasaran, takwim latihan dalam talian & penyelarasan bersama SISC+ / PPD.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pendaftaran kursus, pelaksanaan latihan BI dalam talian secara berkala & sesi bimbingan rakan sebaya (PLC).",
+                d_b: [false,true,true,true,true,true,true,true,true,false,false,false],
+                c: "Semakan rekod SPLKPM, sijil penyertaan & pemantauan aplikasi BI dalam aktiviti PdP prasekolah.",
+                c_b: [false,false,false,false,true,false,false,true,false,true,false,false],
+                a: "Refleksi impak latihan, bimbingan susulan guru belum tamat modul & perkongsian amalan baik.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,false],
+                a5: "Sesi perkongsian amalan baik & bimbingan susulan bersama SISC+.",
+                a5_b: [false,false,false,false,true,false,false,false,false,true,false,false]
+            },
+            "TS4.S2.P1.KPI5": {
+                header: "PROGRAM PEMERKASAAN GURU SEBAGAI DELIMA EXPERT",
+                p: "Audit tahap kompetensi digital guru, pelantikan calon DELIMa Expert & penyediaan pelan latihan tahunan.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Bengkel kerja DELIMa 3.0, bimbingan rakan sebaya (coaching) & pelaksanaan PdP berteraskan digital.",
+                d_b: [false,true,true,true,true,true,true,true,true,false,false,false],
+                c: "Verifikasi data penarafan/sijil DELIMa Expert, semakan log masuk & pemantauan PdP digital.",
+                c_b: [false,false,false,true,false,false,true,false,false,true,false,false],
+                a: "Post-mortem, peluasan kumpulan jurulatih dalaman & kemas kini strategi pembudayaan digital sekolah.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Sesi showcase PdP digital & perkongsian DELIMa Expert peringkat sekolah.",
+                a5_b: [false,false,false,false,false,true,false,false,false,true,false,false]
+            },
+
+            // GPK 1 (Kurikulum & Pentadbiran)
+            "TS1.S1.P2.KPI2": {
+                header: "PEMANTAPAN KOMPETENSI BERBAHASA GURU BM (KSBM)",
+                p: "Analisis data pencapaian KSBM guru BM, mesyuarat Panitia BM & perancangan bengkel pemantapan bahasa.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan PLC Panitia BM, bengkel pedagogi & latihan pengukuhan kompetensi berbahasa bersama SISC+.",
+                d_b: [false,true,true,true,true,true,true,true,true,false,false,false],
+                c: "Semakan skor penilaian kendiri/saringan KSBM & pencerapan PdP guru Bahasa Melayu.",
+                c_b: [false,false,false,false,true,false,false,true,false,true,false,false],
+                a: "Bimbingan berfokus bagi guru yang belum capai tahap sasaran & perkongsian amalan terbaik.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,false],
+                a5: "Sesi bimbingan instruksional & kolaborasi bersama SISC+ PPD.",
+                a5_b: [false,false,true,false,false,false,true,false,false,false,false,false]
+            },
+            "TS2.S1.P1.KPI1": {
+                header: "PROGRAM KOMUNIKASI & SOSIALISASI MURID PRASEKOLAH",
+                p: "Semakan data pentaksiran prasekolah (IPPK), perancangan modul aktiviti komunikasi & jadual program.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan aktiviti bercerita, main peranan, projek berkumpulan & sesi libat urus bersama ibu bapa.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Pemerhatian berterusan & verifikasi rekod perkembangan komunikasi/sosialisasi murid prasekolah.",
+                c_b: [false,false,false,true,false,false,true,false,false,true,false,false],
+                a: "Intervensi individu bagi murid pasif/belum menguasai & penambahbaikan bahan bantu belajar.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,false],
+                a5: "Sesi libat urus bersama ibu bapa murid prasekolah.",
+                a5_b: [false,true,false,false,false,false,true,false,false,false,false,false]
+            },
+            "TS2.S1.P1.KPI3": {
+                header: "PROGRAM PENINGKATAN PRESTASI MATEMATIK TAHAP 2 (PAT)",
+                p: "Analisis keputusan Matematik tahun lalu, pengelompokan murid (cergas/sederhana/galus) & takwim klinik.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Kelas bimbingan berfokus, PLC guru Matematik, program celik sifir & latih tubi soalan KBAT/PAT.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Ujian formatif/saringan berkala, semakan PBD & Dialog Prestasi Panitia Matematik.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,false,false],
+                a: "Post-mortem PAT, semakan semula strategi intervensi murid gagal & penambahbaikan modul tahun hadapan.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Bengkel teknik menjawab soalan KBAT & klinik pemulihan Matematik.",
+                a5_b: [false,false,false,false,true,false,false,false,true,false,false,false]
+            },
+            "TS2.S1.P1.KPI7": {
+                header: "PROGRAM PENINGKATAN PRESTASI SEJARAH TAHAP 2 (PAT)",
+                p: "Analisis prestasi Sejarah Tahap 2, mesyuarat Panitia Sejarah & penyediaan modul nota ringkas/peta minda.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "PdP interaktif berasaskan projek, kuiz sejarah mingguan & bengkel teknik menjawab soalan PAT.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan pentaksiran berkala, analisis item ujian pertengahan tahun & Dialog Prestasi Sejarah.",
+                c_b: [false,false,false,false,true,false,false,true,false,true,false,false],
+                a: "Post-mortem PAT, bimbingan pemulihan murid belum capai Gred C & perkongsian bahan digital terbaik.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Pameran projek mini sejarah & pertandingan kuiz interaktif.",
+                a5_b: [false,false,false,false,false,false,false,true,true,false,false,false]
+            },
+            "TS2.S2.P1.KPI2": {
+                header: "PROGRAM INTERVENSI LITERASI & NUMERASI TAHUN 2",
+                p: "Ujian saringan awal literasi/numerasi Tahun 2, kenal pasti murid TP1–TP2 & pelan intervensi pemulihan.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Program bacaan 15 minit harian, kelas pemulihan/bimbingan berfokus 3x seminggu & sesi bimbingan ibu bapa.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan perkembangan PBD dwibulanan, rekod bacaan & verifikasi data bersama guru pemulihan/SISC+.",
+                c_b: [false,false,false,true,false,true,false,true,false,true,false,false],
+                a: "Post-mortem akhir tahun, penyediaan rekod transisi ke Tahun 3 & penyesuaian modul literasi/numerasi.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,false],
+                a5: "Sesi konsultasi & penyerahan modul bacaan rumah kepada ibu bapa.",
+                a5_b: [false,true,false,false,false,true,false,false,false,false,false,false]
+            },
+            "TS2.E1.KPI5": {
+                header: "PROGRAM BIMBINGAN PBD MURID ORANG ASLI & PERIBUMI TAHUN 3",
+                p: "Semakan data APDM & PBD murid Orang Asli/Peribumi Tahun 3, penyediaan pelan bimbingan individu.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Program bimbingan terarah BM/BI/Matematik, penggunaan bahan visual & sesi libat urus keluarga.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Pemantauan kehadiran & semakan kemajuan PBD suku tahun bersama guru kelas dan PK1.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,false,false],
+                a: "Sesi post-mortem, rujukan sokongan kebajikan (jika melibatkan kehadiran) & pelan susulan ke Tahun 4.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,false],
+                a5: "Ziarah cakna & libat urus bersama ibu bapa/penjaga murid sasaran.",
+                a5_b: [false,false,true,false,false,false,true,false,false,false,false,false]
+            },
+            "TS4.S2.P1.KPI2": {
+                header: "PROGRAM PEMERKASAAN INTEGRASI AI DALAM PdP (GURU)",
+                p: "Soal selidik tahap kesediaan AI guru & penyediaan jadual bengkel literasi AI pendidikan.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Bengkel kerja penggunaan alatan AI dalam penyediaan RPH/BBM, PLC perkongsian prompt & sesi bimbingan.",
+                d_b: [false,true,true,true,true,true,true,true,true,false,false,false],
+                c: "Semakan RPH guru, pemantauan PdP & pengumpulan contoh hasil integrasi AI dalam bilik darjah.",
+                c_b: [false,false,false,false,true,false,false,true,false,true,false,false],
+                a: "Sesi perkongsian amalan baik peringkat sekolah & penambahbaikan modul latihan AI tahun berikutnya.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,false],
+                a5: "Pertandingan inovasi BBM berbantukan AI antara panitia.",
+                a5_b: [false,false,false,false,false,false,false,true,true,false,false,false]
+            },
+            "TS4.S2.P1.KPI3": {
+                header: "PROGRAM LITERASI & PENGGUNAAN AI MURID",
+                p: "Penetapan garis panduan etika penggunaan AI murid & perancangan tugasan pembelajaran berteraskan AI.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan projek/aktiviti pembelajaran berbantukan AI secara terbimbing di makmal komputer/kelas.",
+                d_b: [false,false,true,true,true,true,true,true,true,true,false,false],
+                c: "Tinjauan penggunaan AI oleh murid, semakan hasil projek & dialog prestasi bersama guru mata pelajaran.",
+                c_b: [false,false,false,false,false,true,false,false,false,true,false,false],
+                a: "Penambahbaikan garis panduan keselamatan digital & perluasan aktiviti AI ke mata pelajaran lain.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,false],
+                a5: "Taklimat kesedaran keselamatan & etika digital AI kepada murid.",
+                a5_b: [false,true,false,false,false,false,true,false,false,false,false,false]
+            },
+            "TS4.S2.P1.KPI6": {
+                header: "PEMBUDAYAAN PENGGUNAAN AKTIF DELIMA 3.0 (GURU)",
+                p: "Analisis laporan log masuk DELIMa 3.0 guru tahun lalu & penetapan sasaran penggunaan bulanan.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Bengkel pengoperasian DELIMa 3.0, hebahan kandungan baharu & bimbingan rakan sebaya oleh DELIMa Expert.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,true,false],
+                c: "Semakan dashboard analitik DELIMa 3.0 bulanan & laporan dalam mesyuarat pengurusan.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,true,false],
+                a: "Bimbingan individu kepada guru kurang aktif & pengiktirafan guru paling aktif DELIMa.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,true],
+                a5: "Klinik bantuan teknikal ID & modul baharu DELIMa 3.0.",
+                a5_b: [false,true,false,false,false,true,false,false,false,false,false,false]
+            },
+            "TS4.S2.P1.KPI7": {
+                header: "PEMBUDAYAAN PENGGUNAAN AKTIF DELIMA 3.0 (MURID)",
+                p: "Semakan kata laluan/akses ID DELIMa semua murid & penyusunan jadual penggunaan makmal komputer.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pemberian tugasan digital/kuiz melalui DELIMa 3.0 & kempen kesedaran penggunaan kepada ibu bapa.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,true,false],
+                c: "Analisis data log masuk murid bulanan & semakan kadar penyelesaian tugasan digital.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,true,false],
+                a: "Bantuan teknikal murid bermasalah akses & pemberian anugerah kelas/murid paling aktif DELIMa.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,true],
+                a5: "Kempen anugerah kelas paling aktif DELIMa 3.0.",
+                a5_b: [false,false,false,true,false,false,true,false,false,true,false,false]
+            },
+
+            // GPK HEM (Hal Ehwal Murid)
+            "TS2.E1.KPI1": {
+                header: "PROGRAM TRANSISI MURID ORANG ASLI KE SEKOLAH MENENGAH",
+                p: "Semakan senarai murid Orang Asli Tahun 6 (APDM), takwim program motivasi & mesyuarat JK Transisi/HEM.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Program bimbingan UBK, sesi libat urus ibu bapa/Tok Batin & lawatan orientasi ke sekolah menengah.",
+                d_b: [false,false,true,true,true,true,true,true,true,true,false,false],
+                c: "Pemantauan kehadiran bulanan & semakan status permohonan penempatan Tingkatan 1.",
+                c_b: [false,false,false,false,false,true,false,false,true,false,true,false],
+                a: "Ziarah cakna murid berisiko cicir, post-mortem & penyelarasan data dengan sekolah menengah penerima.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Sesi motivasi & penyerahan rekod profil murid kepada pihak sekolah menengah.",
+                a5_b: [false,false,false,false,false,false,false,false,false,true,true,false]
+            },
+            "TS2.E1.KPI10": {
+                header: "PROGRAM TRANSISI MURID MISKIN TEGAR KE SEKOLAH MENENGAH",
+                p: "Verifikasi data pendapatan isi rumah (≤ RM1,198 / per kapita ≤ RM322) bagi murid Tahun 6 & senarai penerima bantuan.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Penyaluran bantuan kebajikan (RMT/KWAPM/BAP), bimbingan kerjaya/motivasi & sesi libat urus ibu bapa.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan rekod kehadiran, status bantuan & pengesahan pendaftaran masuk ke Tingkatan 1.",
+                c_b: [false,false,false,false,false,true,false,false,true,false,true,false],
+                a: "Ziarah cakna bagi kes berisiko tidak mendaftar & post-mortem keberkesanan sokongan kebajikan.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Sesi taklimat bantuan pendidikan menengah bersama ibu bapa.",
+                a5_b: [false,false,false,false,false,false,false,false,true,true,false,false]
+            },
+            "TS2.E1.KPI7": {
+                header: "PROGRAM PENGESANAN & PENDAFTARAN MBPK (e-DAFTAR)",
+                p: "Mesyuarat JK PPKI/HEM, saringan awal murid berisiko (termasuk pemegang kad OKU di aliran perdana).",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Sesi penerangan kepada ibu bapa, rujukan pemeriksaan perubatan/JKM & pengisian dokumen pendaftaran e-Daftar MBPK.",
+                d_b: [false,false,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan status kelulusan dokumen perubatan & verifikasi data MBPK dalam sistem APDM/KPM.",
+                c_b: [false,false,false,false,true,false,false,true,false,false,true,false],
+                a: "Tindakan susulan bagi kes dokumen tertangguh & kemas kini pelan sokongan pembelajaran murid.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,true],
+                a5: "Sesi libat urus bersama ibu bapa MBPK & agensi kesihatan/JKM.",
+                a5_b: [false,true,false,false,false,false,true,false,false,false,false,false]
+            },
+            "KPI SEKOLAH (HEM)": {
+                header: "KEMPEN JOM KE SEKOLAH & PENINGKATAN KEHADIRAN MURID",
+                p: "Mesyuarat JK HEM/Disiplin, analisis data ketidakhadiran APDM tahun lalu & perancangan takwim Kempen Jom Ke Sekolah.",
+                p_b: [true,false,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelancaran Kempen Jom Ke Sekolah, pelaksanaan Anugerah Kehadiran Terbaik Bulanan, sesi kaunseling & Ziarah Cakna.",
+                d_b: [false,true,true,true,true,true,true,true,true,true,true,false],
+                c: "Semakan data kehadiran bulanan dalam APDM, pengeluaran surat amaran ketidakhadiran & Dialog Prestasi HEM.",
+                c_b: [false,false,true,false,false,true,false,false,true,false,true,false],
+                a: "Sesi post-mortem, kemas kini strategi intervensi bagi murid berisiko cicir & penambahbaikan pelan tahun hadapan.",
+                a_b: [false,false,false,false,false,false,false,false,false,true,true,true],
+                a5: "Sesi libat urus bersama ibu bapa/penjaga & Pegawai Perhubungan Sekolah (PPS/PDRM).",
+                a5_b: [false,true,false,false,false,false,true,false,false,false,false,false]
+            },
+
+            // GPK KOKURIKULUM (GPK KK)
+            "RPM.SR.SEGAK": {
+                header: "PROGRAM KECERGASAN FIZIKAL & PENTAKSIRAN SEGAK",
+                p: "Mesyuarat JK Kokurikulum/PJPK, analisis data SEGAK tahun lalu & penyediaan takwim kecergasan murid Tahap 2.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan aktiviti 1M1S, latihan kecergasan mingguan & pentaksiran Ujian SEGAK Fasa 1 & Fasa 2.",
+                d_b: [false,false,true,true,true,true,true,true,true,true,false,false],
+                c: "Semakan & pengesahan skor SEGAK dalam sistem PAJSK serta Dialog Prestasi Kokurikulum.",
+                c_b: [false,false,false,false,true,false,false,false,false,true,false,false],
+                a: "Program intervensi kecergasan bagi murid berstatus obes/kurang cergas & penambahbaikan aktiviti sukan.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Kempen gaya hidup sihat & aktiviti senamrobik warga sekolah.",
+                a5_b: [false,false,true,false,false,false,true,false,false,false,false,false]
+            },
+            "RPM.SR.LESTARI": {
+                header: "PROGRAM PEMBUDAYAAN IKON LESTARI & AMALAN PPM",
+                p: "Pelantikan Ikon Lestari/JK Kemampanan, perancangan projek hijau (kitar semula/taman herbarium) & jaringan agensi luar.",
+                p_b: [true,true,false,false,false,false,false,false,false,false,false,false],
+                d: "Pelaksanaan kempen kelestarian melalui kelab/persatuan, projek amalan hijau mingguan & advokasi warga sekolah.",
+                d_b: [false,false,true,true,true,true,true,true,true,true,false,false],
+                c: "Pemantauan berterusan amalan kemampanan, semakan rekod aktiviti PPM & penilaian kendiri sekolah lestari.",
+                c_b: [false,false,false,false,false,true,false,false,true,false,true,false],
+                a: "Post-mortem, pengiktirafan Ikon Lestari/kelas terbersih & perkongsian amalan baik peringkat daerah.",
+                a_b: [false,false,false,false,false,false,false,false,false,false,true,true],
+                a5: "Pameran projek kitar semula & kempen kesedaran alam sekitar.",
+                a5_b: [false,false,false,true,false,false,false,true,false,false,false,false]
+            }
+        };
+
+        function getSokonganByKod(kod) {
+            const p = RPM_PDCA_PRESETS[kod];
+            if (!p) return createDefaultSokonganRPM();
+            return [
+                { kod: "AKTIVITI UTAMA 1", isHeader: true, aktiviti: p.header, bulan: Array(12).fill(false) },
+                { kod: "AKTIVITI 1 - P", isHeader: false, aktiviti: p.p, bulan: p.p_b.slice() },
+                { kod: "AKTIVITI 2 - D", isHeader: false, aktiviti: p.d, bulan: p.d_b.slice() },
+                { kod: "AKTIVITI 3 - C", isHeader: false, aktiviti: p.c, bulan: p.c_b.slice() },
+                { kod: "AKTIVITI 4 - A", isHeader: false, aktiviti: p.a, bulan: p.a_b.slice() },
+                { kod: "AKTIVITI 5", isHeader: false, aktiviti: p.a5, bulan: p.a5_b.slice() },
+                { kod: "AKTIVITI UTAMA 2", isHeader: true, aktiviti: "", bulan: Array(12).fill(false) },
+                { kod: "AKTIVITI UTAMA 3", isHeader: true, aktiviti: "", bulan: Array(12).fill(false) }
+            ];
+        }
 
         function applyRPMPreset(progId, kod) {
             if (!kod || !state.operasi[progId]) return;
@@ -949,6 +1222,7 @@
             op.prakarsa = preset.p;
             op.pembolehdaya = preset.e;
             op.kodKpi = `${preset.kod} : ${preset.kpi}`;
+            op.sokongan = getSokonganByKod(preset.kod);
             renderOperasiEditor();
             saveData();
         }
@@ -1622,32 +1896,72 @@
                     kp: true, su: true, ajk: true
                 };
 
-                operasi[tid] = {
-                    ts: p.ts,
-                    strategi: p.s,
-                    prakarsa: p.p,
-                    pembolehdaya: p.e,
-                    kodKpi: `${p.kod} : ${p.kpi}`,
-                    objektifKpi: `Mencapai sasaran KPI ${p.kod}: ${p.kpi}.`,
-                    tov2025: "75%",
-                    etr2026: "85%",
-                    capai2026: "",
-                    etr2027: "95%",
-                    capai2027: "",
-                    tempoh: "Jan - Dis 2026",
-                    pegawai: defaultResp,
-                    aktivitiUtama: [
-                        { nama: `1. Pelaksanaan program & intervensi berfokus (${p.kod})`, sasaran: "Semua guru / murid sasaran", tempoh: "Jan - Okt", indikator: p.kpi },
-                        { nama: "2. Pemantauan, semakan data & dialog prestasi berkala", sasaran: "Jawatankuasa Unit & Pentadbir", tempoh: "Mac - Nov", indikator: "Laporan verifikasi & peningkatan pencapaian" },
-                        { nama: "", sasaran: "", tempoh: "", indikator: "" }
-                    ],
-                    kaedahPemantauan: "Pelaporan Jawatankuasa, Instrumen, Data, Dialog Prestasi, Semakan Dokumen",
-                    sumberKewangan: "RM 500.00 (PCG / Peruntukan Sekolah / PIBG)",
-                    risiko: "Kekangan masa & penglibatan tidak menyeluruh.",
-                    mitigasi: "Penjadualan takwim awal & bimbingan berfokus.",
-                    kontigensi: "Sesi pemulihan / bimbingan dalam talian mengikut keperluan.",
-                    sokongan: createDefaultSokonganRPM()
-                };
+                if (p.kod === "KPI SEKOLAH (HEM)") {
+                    taktikal[taktikal.length - 1].nama = `PO${idx + 1} (${unitShort}): Program Jom Ke Sekolah & Peningkatan Kehadiran Murid`;
+                    taktikal[taktikal.length - 1].resp = "GPK HEM, UBK & Guru Kelas";
+                    operasi[tid] = {
+                        ts: p.ts,
+                        strategi: p.s,
+                        prakarsa: p.p,
+                        pembolehdaya: p.e,
+                        kodKpi: `${p.kod} : ${p.kpi}`,
+                        objektifKpi: "Meningkatkan peratus kehadiran harian murid ke sekolah melalui intervensi berfokus dan kerjasama ibu bapa.",
+                        tov2025: "91%",
+                        etr2026: "93%",
+                        capai2026: "",
+                        etr2027: "95%",
+                        capai2027: "",
+                        tempoh: "Jan - Dis 2026",
+                        pegawai: "GPK HEM, Guru Bimbingan & Kaunseling (UBK) & Semua Guru Kelas",
+                        aktivitiUtama: [
+                            { nama: "1. Kempen Jom Ke Sekolah & Anugerah Kehadiran Terbaik Bulanan", sasaran: "Semua murid", tempoh: "Jan - Dis", indikator: "Kehadiran bulanan ≥ 95%" },
+                            { nama: "2. Program Ziarah Cakna & Sesi Kaunseling Berfokus", sasaran: "Murid tegar ponteng / kerap tidak hadir", tempoh: "Feb - Nov", indikator: "Laporan ziarah & penurunan kes tidak hadir" },
+                            { nama: "3. Pemantauan & Analisis Data APDM Harian/Bulanan", sasaran: "Semua guru kelas & pentadbir", tempoh: "Jan - Dis", indikator: "Rekod analisis APDM bulanan" }
+                        ],
+                        kaedahPemantauan: "Analisis data kehadiran APDM, laporan UBK, dialog prestasi & semakan buku/surat amaran ketidakhadiran.",
+                        sumberKewangan: "RM 500.00 (PCG / Peruntukan UBK / PIBG)",
+                        risiko: "Faktor kesihatan, kekangan pengangkutan/sosioekonomi keluarga & kurang kesedaran ibu bapa.",
+                        mitigasi: "Hubungan pantas dengan ibu bapa, bantuan kebajikan (RMT/KWAPM/BAP) & bimbingan UBK.",
+                        kontigensi: "Pelaksanaan sesi kaunseling dalam talian atau ziarah cakna bersama PIBG/PPS (PDRM).",
+                        sokongan: [
+                            { kod: "AKTIVITI UTAMA 1", isHeader: true, aktiviti: "KEMPEN JOM KE SEKOLAH & PENINGKATAN KEHADIRAN MURID", bulan: Array(12).fill(false) },
+                            { kod: "AKTIVITI 1 - P", isHeader: false, aktiviti: "Mesyuarat JK HEM/Disiplin, analisis data ketidakhadiran APDM tahun lalu & perancangan takwim Kempen Jom Ke Sekolah.", bulan: [true,false,false,false,false,false,false,false,false,false,false,false] },
+                            { kod: "AKTIVITI 2 - D", isHeader: false, aktiviti: "Pelancaran Kempen Jom Ke Sekolah, pelaksanaan Anugerah Kehadiran Terbaik Bulanan, sesi kaunseling & Ziarah Cakna.", bulan: [false,true,true,true,true,true,true,true,true,true,true,false] },
+                            { kod: "AKTIVITI 3 - C", isHeader: false, aktiviti: "Semakan data kehadiran bulanan dalam APDM, pengeluaran surat amaran ketidakhadiran & Dialog Prestasi HEM.", bulan: [false,false,true,false,false,true,false,false,true,false,true,false] },
+                            { kod: "AKTIVITI 4 - A", isHeader: false, aktiviti: "Sesi post-mortem, kemas kini strategi intervensi bagi murid berisiko cicir & penambahbaikan pelan tahun hadapan.", bulan: [false,false,false,false,false,false,false,false,false,true,true,true] },
+                            { kod: "AKTIVITI 5", isHeader: false, aktiviti: "Sesi libat urus bersama ibu bapa/penjaga & Pegawai Perhubungan Sekolah (PPS/PDRM).", bulan: [false,true,false,false,false,false,true,false,false,false,false,false] },
+                            { kod: "AKTIVITI UTAMA 2", isHeader: true, aktiviti: "", bulan: Array(12).fill(false) },
+                            { kod: "AKTIVITI UTAMA 3", isHeader: true, aktiviti: "", bulan: Array(12).fill(false) }
+                        ]
+                    };
+                } else {
+                    operasi[tid] = {
+                        ts: p.ts,
+                        strategi: p.s,
+                        prakarsa: p.p,
+                        pembolehdaya: p.e,
+                        kodKpi: `${p.kod} : ${p.kpi}`,
+                        objektifKpi: `Mencapai sasaran KPI ${p.kod}: ${p.kpi}.`,
+                        tov2025: "75%",
+                        etr2026: "85%",
+                        capai2026: "",
+                        etr2027: "95%",
+                        capai2027: "",
+                        tempoh: "Jan - Dis 2026",
+                        pegawai: defaultResp,
+                        aktivitiUtama: [
+                            { nama: `1. Pelaksanaan program & intervensi berfokus (${p.kod})`, sasaran: "Semua guru / murid sasaran", tempoh: "Jan - Okt", indikator: p.kpi },
+                            { nama: "2. Pemantauan, semakan data & dialog prestasi berkala", sasaran: "Jawatankuasa Unit & Pentadbir", tempoh: "Mac - Nov", indikator: "Laporan verifikasi & peningkatan pencapaian" },
+                            { nama: "", sasaran: "", tempoh: "", indikator: "" }
+                        ],
+                        kaedahPemantauan: "Pelaporan Jawatankuasa, Instrumen, Data, Dialog Prestasi, Semakan Dokumen",
+                        sumberKewangan: "RM 500.00 (PCG / Peruntukan Sekolah / PIBG)",
+                        risiko: "Kekangan masa & penglibatan tidak menyeluruh.",
+                        mitigasi: "Penjadualan takwim awal & bimbingan berfokus.",
+                        kontigensi: "Sesi pemulihan / bimbingan dalam talian mengikut keperluan.",
+                        sokongan: getSokonganByKod(p.kod)
+                    };
+                }
             });
 
             return { strategik, taktikal, oppm, operasi };
