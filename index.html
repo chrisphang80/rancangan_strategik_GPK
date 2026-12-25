@@ -949,6 +949,18 @@
             saveData();
         }
 
+
+        // 动态解析 Tahun Perancangan Strategik (Dikongsi) 里的年份，用于 TOV / ETR / CAPAI 表头
+        function getStrategikYears() {
+            const raw = (state.profil && state.profil.tahunStrategik) ? String(state.profil.tahunStrategik) : "2024 - 2027";
+            const matches = raw.match(/\b(20\d{2})\b/g);
+            const startYear = matches && matches.length > 0 ? parseInt(matches[0], 10) : 2026;
+            const y0 = startYear;       // TOV (例如 2026 或 2024)
+            const y1 = startYear + 1;   // 第1年 ETR/CAPAI
+            const y2 = startYear + 2;   // 第2年 ETR/CAPAI
+            return { y0, y1, y2 };
+        }
+
         // Logo lalai terbina dalam (SVG Data URI)
         const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -1404,6 +1416,9 @@
             syncTOWSRefFromSWOT();
 
             renderStatCards();
+            if (document.getElementById('sec-operasi') && !document.getElementById('sec-operasi').classList.contains('hidden')) {
+                renderOperasiEditor();
+            }
             renderPrintDocument();
 
             clearTimeout(syncTimer);
@@ -2108,7 +2123,7 @@
             card.innerHTML = `
                 <!-- HEADER RPM 2026-2035 -->
                 <div class="bg-slate-900 text-white p-3 rounded-xl text-center">
-                    <div class="font-extrabold text-sm tracking-wide">PELAN OPERASI 2026 (KPI RPM 2026-2035)</div>
+                    <div class="font-extrabold text-sm tracking-wide">PELAN OPERASI ${getStrategikYears().y1} (KPI RPM 2026-2035)</div>
                     <div class="text-[11px] text-amber-300 font-bold mt-0.5">${escapeAttr(state.profil.namaSekolah)}</div>
                 </div>
 
@@ -2163,11 +2178,11 @@
                                 <th rowspan="2" class="p-2 border border-cyan-800 w-44">PEGAWAI BERTANGGUNGJAWAB</th>
                             </tr>
                             <tr class="bg-cyan-800 text-white font-bold text-center">
-                                <th class="p-1 border border-cyan-700 w-20">TOV 2025</th>
-                                <th class="p-1 border border-cyan-700 w-20">ETR 2026</th>
-                                <th class="p-1 border border-cyan-700 w-20">CAPAI 2026</th>
-                                <th class="p-1 border border-cyan-700 w-20">ETR 2027</th>
-                                <th class="p-1 border border-cyan-700 w-20">CAPAI 2027</th>
+                                <th class="p-1 border border-cyan-700 w-20">TOV ${getStrategikYears().y0}</th>
+                                <th class="p-1 border border-cyan-700 w-20">ETR ${getStrategikYears().y1}</th>
+                                <th class="p-1 border border-cyan-700 w-20">CAPAI ${getStrategikYears().y1}</th>
+                                <th class="p-1 border border-cyan-700 w-20">ETR ${getStrategikYears().y2}</th>
+                                <th class="p-1 border border-cyan-700 w-20">CAPAI ${getStrategikYears().y2}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -2601,14 +2616,14 @@
 
                 <!-- PELAN OPERASI 2026 (KPI RPM 2026-2035) -->
                 <div class="print-page-break pt-6">
-                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">5. PELAN OPERASI 2026 (KPI RPM 2026-2035)</h2>
+                    <h2 class="text-base font-bold text-slate-900 uppercase mb-4 border-b pb-2">5. PELAN OPERASI ${getStrategikYears().y1} (KPI RPM 2026-2035)</h2>
                     ${state.taktikal.map((prog, idx) => {
                         const op = state.operasi[prog.id] || createDefaultOperasiRPM(prog);
                         const months = ['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGOS','SEPT','OKT','NOV','DIS'];
                         return `
                             <div class="mb-8 border border-slate-400 bg-white break-inside-avoid text-[8.5pt]">
                                 <div class="bg-slate-900 text-white p-2 text-center font-bold">
-                                    <div class="text-[10pt]">PELAN OPERASI 2026 (KPI RPM 2026-2035)</div>
+                                    <div class="text-[10pt]">PELAN OPERASI ${getStrategikYears().y1} (KPI RPM 2026-2035)</div>
                                     <div class="text-[8.5pt] font-semibold">${escapeAttr(schoolName)}</div>
                                 </div>
                                 <table class="w-full border-collapse">
@@ -2626,11 +2641,11 @@
                                         <th rowspan="2" class="border border-slate-400 p-1 w-32">PEGAWAI BERTANGGUNGJAWAB</th>
                                     </tr>
                                     <tr class="bg-slate-100 font-bold text-[7.5pt]">
-                                        <th class="border border-slate-400 p-0.5">TOV 2025</th>
-                                        <th class="border border-slate-400 p-0.5">ETR 2026</th>
-                                        <th class="border border-slate-400 p-0.5">CAPAI 2026</th>
-                                        <th class="border border-slate-400 p-0.5">ETR 2027</th>
-                                        <th class="border border-slate-400 p-0.5">CAPAI 2027</th>
+                                        <th class="border border-slate-400 p-0.5">TOV ${getStrategikYears().y0}</th>
+                                        <th class="border border-slate-400 p-0.5">ETR ${getStrategikYears().y1}</th>
+                                        <th class="border border-slate-400 p-0.5">CAPAI ${getStrategikYears().y1}</th>
+                                        <th class="border border-slate-400 p-0.5">ETR ${getStrategikYears().y2}</th>
+                                        <th class="border border-slate-400 p-0.5">CAPAI ${getStrategikYears().y2}</th>
                                     </tr>
                                     <tr>
                                         <td class="border border-slate-400 p-1 text-left">${escapeAttr(op.objektifKpi)}</td>
